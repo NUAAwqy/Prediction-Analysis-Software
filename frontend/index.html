@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>故障诊断与寿命预测分析系统</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo"><h2>🔧 智能预测系统</h2></div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="dashboard"><span class="icon">📊</span><span>系统概览</span></a>
+                <a href="#" class="nav-item" data-section="data"><span class="icon">📁</span><span>数据管理</span></a>
+                <a href="#" class="nav-item" data-section="training"><span class="icon">🤖</span><span>模型训练</span></a>
+                <a href="#" class="nav-item" data-section="diagnosis"><span class="icon">🔍</span><span>故障诊断</span></a>
+                <a href="#" class="nav-item" data-section="prediction"><span class="icon">📈</span><span>寿命预测</span></a>
+                <a href="#" class="nav-item" data-section="equipment"><span class="icon">⚙️</span><span>设备管理</span></a>
+                <a href="#" class="nav-item" data-section="models"><span class="icon">💾</span><span>模型管理</span></a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <h1 id="page-title">系统概览</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="refreshBtn">🔄 刷新</button>
+                </div>
+            </header>
+            <section id="dashboard-section" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon">📁</div><div class="stat-info"><h3 id="stat-datasets">0</h3><p>数据集</p></div></div>
+                    <div class="stat-card"><div class="stat-icon">🤖</div><div class="stat-info"><h3 id="stat-models">0</h3><p>训练模型</p></div></div>
+                    <div class="stat-card"><div class="stat-icon">⚙️</div><div class="stat-info"><h3 id="stat-equipment">0</h3><p>设备数量</p></div></div>
+                    <div class="stat-card"><div class="stat-icon">🔍</div><div class="stat-info"><h3 id="stat-diagnosis">0</h3><p>诊断次数</p></div></div>
+                </div>
+                <div class="info-panel">
+                    <h3>系统说明</h3>
+                    <div class="algorithm-grid">
+                        <div class="algorithm-card"><h4>故障诊断算法</h4><ul><li><strong>人工神经网络 (ANN)</strong>: 多层感知器</li><li><strong>支持向量机 (SVM)</strong>: 高效分类算法</li></ul></div>
+                        <div class="algorithm-card"><h4>寿命预测算法</h4><ul><li><strong>LSTM网络</strong>: 处理时序数据</li><li><strong>随机森林 (RF)</strong>: 集成学习算法</li></ul></div>
+                    </div>
+                </div>
+            </section>
+            <section id="data-section" class="content-section">
+                <div class="panel"><h3>上传数据</h3><div class="upload-area" id="uploadArea"><input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden><div class="upload-placeholder"><span class="upload-icon">📤</span><p>点击或拖拽文件到这里上传</p><p class="upload-hint">支持 CSV, Excel 格式</p></div></div></div>
+                <div class="panel"><h3>数据预处理</h3><div class="form-group"><label>选择数据集:</label><select id="datasetSelect" class="form-control"><option value="">请选择数据集</option></select></div><div class="form-row"><div class="form-group"><label>缺失值处理:</label><select id="missingStrategy" class="form-control"><option value="mean">均值填充</option><option value="median">中位数填充</option><option value="drop">删除缺失行</option></select></div><div class="form-group"><label>标准化方法:</label><select id="scalingMethod" class="form-control"><option value="standard">标准化</option><option value="minmax">归一化</option></select></div></div><div class="form-group"><label><input type="checkbox" id="removeOutliers">移除异常值</label></div><button class="btn btn-primary" id="preprocessBtn">开始预处理</button></div>
+                <div class="panel"><h3>已上传数据集</h3><div id="datasetList" class="data-list"></div></div>
+            </section>
+            <section id="training-section" class="content-section">
+                <div class="panel"><h3>训练配置</h3><div class="form-group"><label>模型类型:</label><select id="modelType" class="form-control"><option value="diagnosis">故障诊断</option><option value="prediction">寿命预测</option></select></div><div class="form-group"><label>算法选择:</label><select id="algorithmSelect" class="form-control"><option value="ann">人工神经网络 (ANN)</option><option value="svm">支持向量机 (SVM)</option></select></div><div class="form-group"><label>训练数据集:</label><select id="trainDatasetSelect" class="form-control"></select></div><div class="form-group"><label>目标列:</label><input type="text" id="targetColumn" class="form-control" placeholder="例如: fault_type"></div><div class="form-row"><div class="form-group"><label>训练轮数:</label><input type="number" id="epochs" class="form-control" value="100"></div><div class="form-group"><label>批次大小:</label><input type="number" id="batchSize" class="form-control" value="32"></div><div class="form-group"><label>测试集比例:</label><input type="number" id="testSize" class="form-control" value="0.2" step="0.05"></div></div><button class="btn btn-primary" id="trainBtn">开始训练</button></div>
+                <div class="panel"><h3>训练进度</h3><div id="trainingProgress"><p class="text-muted">等待训练...</p></div></div>
+            </section>
+            <section id="diagnosis-section" class="content-section">
+                <div class="panel"><h3>选择诊断模型</h3><div class="form-group"><label>诊断模型:</label><select id="diagnosisModelSelect" class="form-control"></select></div></div>
+                <div class="panel"><h3>输入诊断数据</h3><textarea id="diagnosisInput" class="form-control" rows="5" placeholder='{"temperature": 115.5, "vibration": 8.7, "noise_level": 79.2, "pressure": 14.6, "speed": 1525}'></textarea><button class="btn btn-primary" id="diagnoseBtn">开始诊断</button></div>
+                <div class="panel"><h3>诊断结果</h3><div id="diagnosisResult" class="result-display"><p class="text-muted">等待诊断结果...</p></div></div>
+            </section>
+            <section id="prediction-section" class="content-section">
+                <div class="panel"><h3>选择预测模型</h3><div class="form-group"><label>预测模型:</label><select id="predictionModelSelect" class="form-control"></select></div></div>
+                <div class="panel"><h3>输入预测数据</h3><textarea id="predictionInput" class="form-control" rows="5" placeholder='{"temperature": 85.2, "vibration": 3.9, "noise_level": 55.8, "pressure": 13.2, "speed": 1475, "operating_hours": 625}'></textarea><button class="btn btn-primary" id="predictBtn">开始预测</button></div>
+                <div class="panel"><h3>预测结果</h3><div id="predictionResult" class="result-display"><p class="text-muted">等待预测结果...</p></div></div>
+            </section>
+            <section id="equipment-section" class="content-section">
+                <div class="panel"><h3>添加设备</h3><div class="form-row"><div class="form-group"><label>设备名称:</label><input type="text" id="equipmentName" class="form-control"></div><div class="form-group"><label>设备类型:</label><input type="text" id="equipmentType" class="form-control"></div></div><div class="form-row"><div class="form-group"><label>型号:</label><input type="text" id="equipmentModel" class="form-control"></div><div class="form-group"><label>安装位置:</label><input type="text" id="equipmentLocation" class="form-control"></div></div><button class="btn btn-primary" id="addEquipmentBtn">添加设备</button></div>
+                <div class="panel"><h3>设备列表</h3><div id="equipmentList" class="data-list"></div></div>
+            </section>
+            <section id="models-section" class="content-section">
+                <div class="panel"><h3>已训练模型</h3><div id="modelsList" class="data-list"></div></div>
+            </section>
+        </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="static/js/main.js"></script>
+</body>
+</html>
